@@ -4,8 +4,8 @@ on:
   push:
     branches:
         - main
-permitions:   
-  contents: read
+permissions:   
+  contents: write
   pages: write 
   id-token: write
 
@@ -30,7 +30,7 @@ jobs:
         run: npm run build
 
       - name: Depoy to GitHub Pages
-        uses: Jameslves/github-pages-deploy-action@v4
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
           folder: dist

@@ -1,0 +1,38 @@
+name: Depoy React to GitHub Pages
+
+on: 
+  push:
+    branches:
+        - main
+permitions:   
+  contents: read
+  pages: write 
+  id-token: write
+
+jobs:  
+  build-deploy: 
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 
+        uses: actions/setup-node@v4
+        with:
+          node=version: 22
+          cache: npm
+      
+      - name: install dependecies
+        run: npm ci   // cli install tem a mesma função com npm install
+
+      - name: Build project
+        run: npm run build
+
+      - name: Depoy to GitHub Pages
+        uses: Jameslves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: dist
+
+       

@@ -24,15 +24,26 @@ jobs:
           cache: npm
       
       - name: install dependecies
-        run: npm ci   // cli install tem a mesma função com npm install
+        run: npm ci   
 
       - name: Build project
         run: npm run build
 
-      - name: Depoy to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@v4
+      - name: upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          branch: gh-pages
-          folder: dist
+          path: dist
 
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    enviroment: 
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url}}
+
+    steps:
+      - name: Depoy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4
+        
        

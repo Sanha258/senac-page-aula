@@ -11,7 +11,7 @@ function App() {
         </a>
         <a href="https://react.dev" target="_blank">
           <img 
-            src="/assets/img/OIP%20(1).webp" 
+            src="/assets/img/homem.png" 
             alt="Black Panther" 
             width="300" 
           />

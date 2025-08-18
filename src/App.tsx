@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import homem from './assets/img/homem.png'  
 
 function App() {
   const [count, setCount] = useState(0)
@@ -7,14 +8,9 @@ function App() {
   return (
     <>
       <div>
-        <a href="https://vite.dev" target="_blank">
+        <a href="https://vite.dev" target="_blank" rel="noreferrer">
         </a>
-        <a href="https://react.dev" target="_blank">
-          <img 
-            src="/assets/img/homem.png" 
-            alt="Black Panther" 
-            width="300" 
-          />
+        <a href="https://react.dev" target="_blank" rel="noreferrer">
         </a>
       </div>
       <h1>Vite + React</h1>
@@ -24,12 +20,19 @@ function App() {
         <button onClick={() => setCount((count) => count + 1)}>
           count is {count}
         </button>
+
+        <img 
+          src={homem}   
+          alt="Black Panther" 
+          width="300" 
+        />
+
         <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
+          Edit <code>src/App.tsx</code> 
         </p>
       </div>
       <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
+        
       </p>
     </>
   )
